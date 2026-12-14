@@ -1,0 +1,1892 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>معرض أعمال حسن البلحي</title>
+    <meta name="claude:search" content="موقع بورتفوليو لمونتير فيديو، يعرض عشرة أعمال على يوتيوب بين وثائقيات طويلة ومشاهد جرافيك وفيديو مصور، مع نبذة وخدمات وبيانات تواصل. التصميم داكن بأزرق مضيء ويعمل بالعربية من اليمين لليسار. يمكن تصفية الأعمال بالتصنيف ونسخ رقم الواتساب والبريد. يشبه سيرة ذاتية مصورة لمونتير أو معرض أعمال مونتاج." />
+    <meta name="claude:viewport-fit-sides" content="cover" />
+    <meta name="description" content="بورتفوليو حسن البلحي — مونتير فيديو متخصص في مشاهد الجرافيك، الفيديوهات المصورة لصناع المحتوى، والوثائقيات الطويلة باستخدام Premiere Pro و After Effects." />
+
+    <!-- Google Font: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+
+    <style>
+        /* ==================== DESIGN TOKENS & RESET ==================== */
+        :root {
+            color-scheme: dark;
+            --bg-deep: #050811;
+            --bg-surface: #0b1222;
+            --bg-card: rgba(11, 18, 34, 0.78);
+            --blue-electric: #0ea5e9;
+            --blue-primary: #2563eb;
+            --blue-sky: #38bdf8;
+            --text-main: #f8fafc;
+            --text-soft: #cbd5e1;
+            --text-muted: #94a3b8;
+            --border-subtle: rgba(56, 189, 248, 0.16);
+            --border-hover: rgba(56, 189, 248, 0.58);
+            --radius-sm: 10px;
+            --radius-md: 16px;
+            --radius-lg: 22px;
+            --radius-pill: 9999px;
+            --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            line-height: 1.65;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            background: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-deep);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--blue-electric);
+        }
+
+        /* ==================== AMBIENT BACKGROUND ==================== */
+        .ambient-layer {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            overflow: hidden;
+            background-color: var(--bg-deep);
+        }
+
+        .ambient-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(56, 189, 248, 0.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(56, 189, 248, 0.035) 1px, transparent 1px);
+            background-size: 46px 46px;
+            mask-image: radial-gradient(circle at 50% 20%, #000 35%, transparent 85%);
+            -webkit-mask-image: radial-gradient(circle at 50% 20%, #000 35%, transparent 85%);
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.45;
+        }
+        .orb-1 {
+            width: 520px;
+            height: 520px;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.48), transparent 70%);
+            top: -170px;
+            right: -110px;
+        }
+        .orb-2 {
+            width: 440px;
+            height: 440px;
+            background: radial-gradient(circle, rgba(14, 165, 233, 0.35), transparent 70%);
+            top: 35%;
+            left: -140px;
+        }
+        .orb-3 {
+            width: 460px;
+            height: 460px;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.32), transparent 70%);
+            bottom: -160px;
+            right: 18%;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1240px;
+            margin: 0 auto;
+            padding-left: max(16px, env(safe-area-inset-left, 0px));
+            padding-right: max(16px, env(safe-area-inset-right, 0px));
+        }
+
+        /* ==================== BUTTONS ==================== */
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 11px 22px;
+            border-radius: var(--radius-sm);
+            background: linear-gradient(135deg, var(--blue-primary) 0%, var(--blue-electric) 100%);
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 0.94rem;
+            box-shadow: 0 8px 26px rgba(14, 165, 233, 0.35);
+            transition: var(--transition);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(56, 189, 248, 0.5);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 11px 22px;
+            border-radius: var(--radius-sm);
+            background: rgba(11, 18, 34, 0.85);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-main);
+            font-weight: 700;
+            font-size: 0.94rem;
+            transition: var(--transition);
+        }
+        .btn-secondary:hover {
+            border-color: var(--border-hover);
+            background: rgba(14, 165, 233, 0.14);
+            color: var(--blue-sky);
+            transform: translateY(-2px);
+        }
+
+        /* ==================== 1. STICKY GLASS NAVBAR ==================== */
+        .navbar {
+            position: sticky;
+            top: env(safe-area-inset-top, 0px);
+            z-index: 50;
+            background: rgba(5, 8, 17, 0.82);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(56, 189, 248, 0.12);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 68px;
+            gap: 16px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .brand-badge {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.3), rgba(14, 165, 233, 0.25));
+            border: 1px solid rgba(56, 189, 248, 0.55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.05rem;
+            font-weight: 900;
+            color: #ffffff;
+            box-shadow: 0 0 18px rgba(14, 165, 233, 0.35);
+            flex-shrink: 0;
+        }
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+        .brand-name {
+            font-size: 1.08rem;
+            font-weight: 900;
+            color: #ffffff;
+        }
+        .brand-sub {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--blue-sky);
+            letter-spacing: 0.06em;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 26px;
+        }
+        .nav-link {
+            font-size: 0.93rem;
+            font-weight: 700;
+            color: var(--text-soft);
+            position: relative;
+            padding: 6px 2px;
+            transition: color 0.25s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            border-radius: 9999px;
+            background: linear-gradient(90deg, var(--blue-primary), var(--blue-sky));
+            transition: width 0.25s ease;
+        }
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--blue-sky);
+        }
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .nav-wa-btn {
+            padding: 8px 16px;
+            font-size: 0.86rem;
+        }
+
+        .hamburger {
+            display: none;
+            width: 42px;
+            height: 42px;
+            border-radius: 11px;
+            background: rgba(11, 18, 34, 0.9);
+            border: 1px solid var(--border-subtle);
+            align-items: center;
+            justify-content: center;
+            color: var(--text-main);
+        }
+
+        .mobile-drawer {
+            display: none;
+            background: rgba(11, 18, 34, 0.98);
+            border-top: 1px solid var(--border-subtle);
+            padding: 14px 20px 20px;
+        }
+        .mobile-drawer.open {
+            display: block;
+        }
+        .mobile-drawer a {
+            display: block;
+            padding: 11px 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            color: var(--text-soft);
+            margin-bottom: 4px;
+        }
+        .mobile-drawer a:hover,
+        .mobile-drawer a.active {
+            background: rgba(14, 165, 233, 0.16);
+            color: var(--blue-sky);
+        }
+
+        /* ==================== 2. COMPACT HERO STRIP ==================== */
+        .hero-strip {
+            padding: 28px 0 18px;
+        }
+
+        .hero-card {
+            background: linear-gradient(135deg, rgba(11, 18, 34, 0.86), rgba(5, 8, 17, 0.92));
+            border: 1px solid rgba(56, 189, 248, 0.22);
+            border-radius: var(--radius-lg);
+            padding: 24px 28px;
+            box-shadow: 0 0 40px rgba(14, 165, 233, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .hero-main {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .hero-title {
+            font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+            font-weight: 900;
+            line-height: 1.3;
+            color: #ffffff;
+            margin-bottom: 6px;
+        }
+        .hero-title span {
+            background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 55%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(0.92rem, 1.7vw, 1.05rem);
+            font-weight: 700;
+            color: var(--text-soft);
+            margin-bottom: 16px;
+        }
+
+        .stats-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .stat-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 6px 14px;
+            border-radius: var(--radius-pill);
+            background: rgba(14, 165, 233, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            color: var(--blue-sky);
+            font-size: 0.83rem;
+            font-weight: 800;
+        }
+
+        .hero-ctas {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* ==================== PORTFOLIO SHOWCASE (PRIMARY) ==================== */
+        .section-portfolio {
+            padding: 20px 0 64px;
+        }
+
+        .portfolio-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .portfolio-heading h2 {
+            font-size: clamp(1.45rem, 2.8vw, 1.95rem);
+            font-weight: 900;
+            color: #ffffff;
+        }
+        .portfolio-heading p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .filter-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .filter-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 16px;
+            border-radius: var(--radius-pill);
+            background: rgba(11, 18, 34, 0.88);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-soft);
+            font-size: 0.86rem;
+            font-weight: 700;
+            transition: var(--transition);
+        }
+        .filter-btn:hover {
+            border-color: var(--border-hover);
+            color: #ffffff;
+        }
+        .filter-btn.active {
+            background: linear-gradient(135deg, var(--blue-primary), var(--blue-electric));
+            border-color: transparent;
+            color: #ffffff;
+            box-shadow: 0 6px 20px rgba(14, 165, 233, 0.4);
+        }
+        .filter-count {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 22px;
+            height: 22px;
+            padding: 0 6px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.14);
+            font-size: 0.74rem;
+            font-weight: 800;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .video-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .video-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--border-hover);
+            box-shadow: 0 16px 38px -10px rgba(14, 165, 233, 0.35);
+        }
+        .video-card.hidden {
+            display: none;
+        }
+
+        .thumb-wrap {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            background: #070c18;
+            overflow: hidden;
+        }
+        .thumb-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .video-card:hover .thumb-img {
+            transform: scale(1.06);
+        }
+
+        .thumb-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(5, 8, 17, 0.88) 0%, rgba(5, 8, 17, 0.16) 55%, rgba(5, 8, 17, 0.35) 100%);
+        }
+
+        /* Distinct Category Badges */
+        .badge-cat {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            padding: 4px 11px;
+            border-radius: var(--radius-pill);
+            font-size: 0.73rem;
+            font-weight: 800;
+            backdrop-filter: blur(6px);
+            border: 1px solid transparent;
+        }
+        .badge-cat.cat-graphics {
+            background: rgba(14, 165, 233, 0.88);
+            border-color: rgba(125, 211, 252, 0.65);
+            color: #ffffff;
+            box-shadow: 0 0 14px rgba(14, 165, 233, 0.55);
+        }
+        .badge-cat.cat-filmed {
+            background: rgba(99, 102, 241, 0.88);
+            border-color: rgba(165, 180, 252, 0.65);
+            color: #ffffff;
+            box-shadow: 0 0 14px rgba(99, 102, 241, 0.55);
+        }
+        .badge-cat.cat-longform {
+            background: rgba(37, 99, 235, 0.88);
+            border-color: rgba(96, 165, 250, 0.65);
+            color: #ffffff;
+            box-shadow: 0 0 14px rgba(37, 99, 235, 0.55);
+        }
+
+        .badge-duration {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            padding: 3px 9px;
+            border-radius: 6px;
+            background: rgba(5, 8, 17, 0.86);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: #f8fafc;
+            font-size: 0.74rem;
+            font-weight: 700;
+        }
+
+        .badge-views {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            padding: 3px 9px;
+            border-radius: 6px;
+            background: rgba(11, 18, 34, 0.86);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            color: var(--blue-sky);
+            font-size: 0.74rem;
+            font-weight: 800;
+        }
+
+        .play-circle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: rgba(14, 165, 233, 0.88);
+            border: 2px solid rgba(186, 230, 253, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            box-shadow: 0 0 26px rgba(14, 165, 233, 0.75);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+        }
+        .video-card:hover .play-circle {
+            transform: translate(-50%, -50%) scale(1.13);
+            background: var(--blue-sky);
+            box-shadow: 0 0 36px rgba(56, 189, 248, 0.9);
+        }
+
+        .card-body {
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            gap: 9px;
+        }
+
+        .channel-label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--blue-sky);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .card-title {
+            font-size: 1.02rem;
+            font-weight: 800;
+            color: #ffffff;
+            line-height: 1.45;
+            transition: color 0.25s ease;
+        }
+        .video-card:hover .card-title {
+            color: var(--blue-sky);
+        }
+
+        .card-desc {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            flex: 1;
+        }
+
+        .card-watch-btn {
+            margin-top: 6px;
+            width: 100%;
+            padding: 9px 14px;
+            border-radius: 10px;
+            background: rgba(14, 165, 233, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            color: var(--blue-sky);
+            font-size: 0.85rem;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            transition: var(--transition);
+        }
+        .video-card:hover .card-watch-btn {
+            background: linear-gradient(135deg, var(--blue-primary), var(--blue-electric));
+            border-color: transparent;
+            color: #ffffff;
+        }
+
+        /* ==================== SECTION COMMON ==================== */
+        .section {
+            padding: 64px 0;
+        }
+        .section-divider {
+            border-top: 1px solid rgba(56, 189, 248, 0.1);
+        }
+        .section-head {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+        .section-title {
+            font-size: clamp(1.55rem, 3vw, 2.2rem);
+            font-weight: 900;
+            color: #ffffff;
+        }
+        .section-line {
+            width: 72px;
+            height: 4px;
+            border-radius: 9999px;
+            background: linear-gradient(90deg, var(--blue-primary), var(--blue-sky));
+            margin: 12px auto 0;
+            box-shadow: 0 0 16px rgba(56, 189, 248, 0.65);
+        }
+        .section-sub {
+            color: var(--text-muted);
+            font-size: 0.96rem;
+            margin-top: 10px;
+        }
+
+        /* ==================== 3. SERVICES SECTION ==================== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .service-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 28px 24px;
+            transition: var(--transition);
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--border-hover);
+            box-shadow: 0 14px 36px -10px rgba(14, 165, 233, 0.32);
+        }
+
+        .service-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 14px;
+            background: rgba(14, 165, 233, 0.15);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--blue-sky);
+            margin-bottom: 18px;
+            box-shadow: 0 0 18px rgba(14, 165, 233, 0.25);
+        }
+
+        .service-title {
+            font-size: 1.08rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        .service-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.75;
+        }
+
+        /* ==================== 4. ABOUT & SKILLS SECTION ==================== */
+        .about-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 36px;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 38px;
+            align-items: center;
+        }
+
+        .avatar-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 16px;
+        }
+
+        .avatar-frame {
+            width: 205px;
+            height: 205px;
+            border-radius: 50%;
+            padding: 6px;
+            background: linear-gradient(135deg, var(--blue-primary), var(--blue-sky), #0369a1);
+            box-shadow: 0 0 38px rgba(14, 165, 233, 0.45);
+        }
+
+        .avatar-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            overflow: hidden;
+            background: radial-gradient(circle at 30% 30%, #132244, #070c18);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .avatar-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .avatar-monogram {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            color: var(--blue-sky);
+            user-select: none;
+        }
+        .avatar-monogram.show {
+            display: flex;
+        }
+        .monogram-letters {
+            font-size: 3.1rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            line-height: 1;
+            background: linear-gradient(135deg, #ffffff, #38bdf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .exp-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 16px;
+            border-radius: var(--radius-pill);
+            background: rgba(14, 165, 233, 0.18);
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            color: #ffffff;
+            font-size: 0.85rem;
+            font-weight: 800;
+        }
+
+        .about-content h3 {
+            font-size: 1.48rem;
+            font-weight: 900;
+            color: #ffffff;
+            margin-bottom: 12px;
+        }
+        .about-content h3 span {
+            color: var(--blue-sky);
+        }
+        .about-bio {
+            color: var(--text-soft);
+            font-size: 0.96rem;
+            line-height: 1.85;
+            margin-bottom: 24px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .skill-box {
+            background: rgba(5, 8, 17, 0.72);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 13px 14px;
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            transition: var(--transition);
+        }
+        .skill-box:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-2px);
+        }
+
+        .skill-badge {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 0.92rem;
+            flex-shrink: 0;
+            background: rgba(14, 165, 233, 0.15);
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            color: var(--blue-sky);
+        }
+        .skill-badge.pr {
+            background: rgba(139, 92, 246, 0.16);
+            border-color: rgba(167, 139, 250, 0.5);
+            color: #c4b5fd;
+            direction: ltr;
+        }
+        .skill-badge.ae {
+            background: rgba(14, 165, 233, 0.18);
+            border-color: rgba(56, 189, 248, 0.55);
+            color: #38bdf8;
+            direction: ltr;
+        }
+
+        .skill-name {
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: #ffffff;
+            line-height: 1.35;
+        }
+
+        /* ==================== 5. CONTACT SECTION ==================== */
+        .contact-card {
+            background: linear-gradient(145deg, rgba(11, 18, 34, 0.94), rgba(5, 8, 17, 0.96));
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            border-radius: var(--radius-lg);
+            padding: 44px 28px;
+            text-align: center;
+            box-shadow: 0 0 50px rgba(14, 165, 233, 0.16);
+        }
+        .contact-card h2 {
+            font-size: clamp(1.5rem, 3vw, 2.15rem);
+            font-weight: 900;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+        .contact-card p {
+            color: var(--text-muted);
+            font-size: 0.96rem;
+            max-width: 600px;
+            margin: 0 auto 26px;
+        }
+
+        .contact-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin-bottom: 28px;
+        }
+
+        .copy-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        .copy-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 18px;
+            border-radius: var(--radius-md);
+            background: rgba(5, 8, 17, 0.8);
+            border: 1px solid var(--border-subtle);
+            transition: var(--transition);
+        }
+        .copy-box:hover {
+            border-color: var(--border-hover);
+        }
+        .copy-info {
+            text-align: right;
+            min-width: 0;
+        }
+        .copy-label {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+        .copy-val {
+            display: block;
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: #ffffff;
+            direction: ltr;
+            text-align: right;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .copy-btn {
+            padding: 8px 13px;
+            border-radius: 9px;
+            background: rgba(14, 165, 233, 0.16);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            color: var(--blue-sky);
+            font-size: 0.8rem;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+        .copy-btn:hover {
+            background: var(--blue-electric);
+            color: #ffffff;
+        }
+
+        /* ==================== FOOTER ==================== */
+        .footer {
+            border-top: 1px solid rgba(56, 189, 248, 0.1);
+            background: #04070f;
+            padding: 24px 0;
+        }
+        .footer-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+        .footer-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .footer-links a:hover {
+            color: var(--blue-sky);
+        }
+
+        /* ==================== FLOATING WHATSAPP ==================== */
+        .floating-wa {
+            position: fixed;
+            bottom: 22px;
+            left: 22px;
+            z-index: 45;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: #22c55e;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 28px rgba(34, 197, 94, 0.45);
+            transition: transform 0.25s ease, background 0.25s ease;
+        }
+        .floating-wa::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: #22c55e;
+            z-index: -1;
+            animation: waPulse 2.2s infinite;
+        }
+        .floating-wa:hover {
+            transform: scale(1.08);
+            background: #16a34a;
+        }
+        @keyframes waPulse {
+            0% { transform: scale(1); opacity: 0.65; }
+            100% { transform: scale(1.55); opacity: 0; }
+        }
+
+        /* ==================== CINEMA LIGHTBOX MODAL ==================== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: rgba(3, 6, 14, 0.9);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+        }
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-box {
+            width: 100%;
+            max-width: 920px;
+            background: var(--bg-surface);
+            border: 1px solid rgba(56, 189, 248, 0.42);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: 0 0 60px rgba(14, 165, 233, 0.35);
+            animation: modalIn 0.25s ease;
+        }
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 14px 18px;
+            border-bottom: 1px solid rgba(56, 189, 248, 0.14);
+        }
+        .modal-info {
+            min-width: 0;
+        }
+        .modal-title {
+            font-size: 1rem;
+            font-weight: 800;
+            color: #ffffff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .modal-desc {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .modal-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+        .modal-yt-link {
+            padding: 7px 14px;
+            border-radius: 8px;
+            background: rgba(14, 165, 233, 0.2);
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            color: var(--blue-sky);
+            font-size: 0.8rem;
+            font-weight: 800;
+            transition: var(--transition);
+        }
+        .modal-yt-link:hover {
+            background: var(--blue-electric);
+            color: #ffffff;
+        }
+        .modal-close {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-soft);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        .modal-close:hover {
+            background: rgba(239, 68, 68, 0.22);
+            color: #f87171;
+        }
+
+        .modal-video-wrap {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #000000;
+        }
+        .modal-video-wrap iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* ==================== TOAST NOTIFICATION ==================== */
+        .toast {
+            position: fixed;
+            bottom: 26px;
+            right: 26px;
+            z-index: 120;
+            padding: 12px 20px;
+            border-radius: 12px;
+            background: rgba(11, 18, 34, 0.96);
+            border: 1px solid var(--blue-sky);
+            color: #ffffff;
+            font-size: 0.9rem;
+            font-weight: 700;
+            box-shadow: 0 10px 30px rgba(14, 165, 233, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            opacity: 0;
+            transform: translateY(16px);
+            pointer-events: none;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 1024px) {
+            .portfolio-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            .about-card {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding: 28px 22px;
+            }
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links,
+            .nav-wa-btn {
+                display: none;
+            }
+            .hamburger {
+                display: flex;
+            }
+            .hero-card {
+                padding: 20px 18px;
+            }
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+            .copy-grid {
+                grid-template-columns: 1fr;
+            }
+            .modal-header {
+                flex-wrap: wrap;
+            }
+            .footer-inner {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+        /* ==================== PUBLISH ADJUSTMENTS ==================== */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0 0 auto;
+            height: env(safe-area-inset-top, 0px);
+            z-index: 10;
+            background: var(--bg-deep);
+        }
+        .floating-wa {
+            left: calc(22px + env(safe-area-inset-left, 0px));
+            bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+        }
+        .toast {
+            right: calc(26px + env(safe-area-inset-right, 0px));
+            bottom: calc(26px + env(safe-area-inset-bottom, 0px));
+        }
+        .thumb-wrap {
+            background: linear-gradient(135deg, #0d1c3f 0%, #060a14 100%);
+        }
+        .video-card:focus-visible,
+        .btn-primary:focus-visible,
+        .btn-secondary:focus-visible,
+        .filter-btn:focus-visible,
+        .copy-btn:focus-visible {
+            outline: 2px solid var(--blue-sky);
+            outline-offset: 3px;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+            html { scroll-behavior: auto; }
+        }
+    </style>
+<div id="app" dir="rtl" lang="ar">
+    <!-- Ambient Glowing Background -->
+    <div class="ambient-layer" aria-hidden="true">
+        <div class="ambient-grid"></div>
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- ==================== 1. STICKY GLASS NAVBAR ==================== -->
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a href="#top" class="brand">
+                <div class="brand-badge" aria-hidden="true">ح ب</div>
+                <div class="brand-text">
+                    <span class="brand-name">حسن البلحي</span>
+                    <span class="brand-sub">VIDEO EDITOR</span>
+                </div>
+            </a>
+
+            <nav class="nav-links" aria-label="التنقل الرئيسي">
+                <a href="#portfolio" class="nav-link active">أعمالي</a>
+                <a href="#services" class="nav-link">خدماتي</a>
+                <a href="#about" class="nav-link">نبذة عني</a>
+                <a href="#contact" class="nav-link">تواصل معي</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a id="nav-whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary nav-wa-btn">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12.031 2C6.502 2 2 6.502 2 12.031c0 1.766.462 3.49 1.339 5.01L2 22l5.093-1.336a9.985 9.985 0 004.938 1.304h.004c5.528 0 10.03-4.502 10.03-10.031C22.065 6.502 17.56 2 12.031 2zm5.844 14.234c-.247.694-1.44 1.326-2.002 1.409-.513.076-1.181.109-1.908-.122-.441-.14-1.01-.328-1.741-.643-3.063-1.323-5.064-4.415-5.217-4.619-.153-.204-1.246-1.658-1.246-3.163 0-1.505.788-2.244 1.068-2.55.28-.306.611-.383.815-.383.204 0 .408.002.586.011.188.009.44-.071.688.526.255.612.866 2.117.943 2.27.076.153.127.331.025.535-.102.204-.153.331-.306.51-.153.178-.321.398-.459.535-.153.153-.312.319-.134.625.178.306.792 1.307 1.701 2.117 1.169 1.042 2.154 1.365 2.46 1.518.306.153.484.127.663-.076.178-.204.765-.892.969-1.198.204-.306.408-.255.688-.153.28.102 1.784.841 2.09.994.306.153.51.229.586.357.076.128.076.74-.171 1.434z"/>
+                    </svg>
+                    واتساب
+                </a>
+                <button id="hamburger-btn" class="hamburger" type="button" aria-label="فتح القائمة" aria-expanded="false">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                        <line x1="4" y1="6" x2="20" y2="6"></line>
+                        <line x1="4" y1="12" x2="20" y2="12"></line>
+                        <line x1="4" y1="18" x2="20" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-drawer" class="mobile-drawer">
+            <a href="#portfolio" class="active">أعمالي</a>
+            <a href="#services">خدماتي</a>
+            <a href="#about">نبذة عني</a>
+            <a href="#contact">تواصل معي</a>
+            <a id="mobile-whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary" style="width:100%; margin-top:10px;">
+                تواصل عبر واتساب
+            </a>
+        </div>
+    </header>
+
+    <main id="top">
+        <!-- ==================== 2. COMPACT HERO STRIP ==================== -->
+        <section class="hero-strip">
+            <div class="container">
+                <div class="hero-card">
+                    <div class="hero-main">
+                        <h1 class="hero-title">حسن البلحي — <span>مونتير محترف</span></h1>
+                        <p class="hero-subtitle">مشاهد جرافيك • فيديوهات مصورة • وثائقيات طويلة</p>
+                        <div class="stats-pills">
+                            <span class="stat-pill">+694 ألف مشاهدة محققة</span>
+                            <span class="stat-pill">10 أعمال مختارة</span>
+                            <span class="stat-pill">خبرة سنتين • Premiere Pro &amp; After Effects</span>
+                        </div>
+                    </div>
+                    <div class="hero-ctas">
+                        <a id="hero-whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                            تواصل عبر واتساب
+                        </a>
+                        <a href="#portfolio" class="btn-secondary">
+                            استعرض أعمالي
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PORTFOLIO SHOWCASE (معرض أعمالي) ==================== -->
+        <section id="portfolio" class="section-portfolio">
+            <div class="container">
+                <div class="portfolio-header">
+                    <div class="portfolio-heading">
+                        <h2>معرض أعمالي</h2>
+                        <p>اضغط على أي عمل لفتحه ومشاهدته على يوتيوب</p>
+                    </div>
+                    <div id="filter-tabs" class="filter-tabs" role="tablist" aria-label="تصفية الأعمال">
+                        <button type="button" class="filter-btn active" data-filter="all">
+                            الكل <span class="filter-count" data-count="all">10</span>
+                        </button>
+                        <button type="button" class="filter-btn" data-filter="graphics">
+                            مشاهد جرافيك <span class="filter-count" data-count="graphics">4</span>
+                        </button>
+                        <button type="button" class="filter-btn" data-filter="filmed">
+                            فيديو مصور <span class="filter-count" data-count="filmed">1</span>
+                        </button>
+                        <button type="button" class="filter-btn" data-filter="longform">
+                            فيديوهات طويلة ووثائقية <span class="filter-count" data-count="longform">5</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 10 Video Cards Grid -->
+                <div id="portfolio-grid" class="portfolio-grid"></div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. SERVICES SECTION (خدماتي) ==================== -->
+        <section id="services" class="section section-divider">
+            <div class="container">
+                <div class="section-head">
+                    <h2 class="section-title">خدماتي</h2>
+                    <div class="section-line"></div>
+                    <p class="section-sub">حلول مونتاج متكاملة مصممة لرفع جودة المحتوى وزيادة مدة المشاهدة</p>
+                </div>
+
+                <div class="services-grid">
+                    <article class="service-card">
+                        <div class="service-icon" aria-hidden="true">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="4" width="20" height="16" rx="3"></rect>
+                                <path d="M7 4v16M17 4v16M2 12h20"></path>
+                            </svg>
+                        </div>
+                        <h3 class="service-title">مونتاج الفيديوهات الطويلة والوثائقية</h3>
+                        <p class="service-desc">
+                            إيقاع سردي يحافظ على المشاهد (Retention)، دمج الأرشيف، وتصميم صوتي متقن لرفع مدة المشاهدة وجعل الحلقة تجربة مشوّقة حتى آخر ثانية.
+                        </p>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-icon" aria-hidden="true">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                <polyline points="2 17 12 22 22 17"></polyline>
+                                <polyline points="2 12 12 17 22 12"></polyline>
+                            </svg>
+                        </div>
+                        <h3 class="service-title">مشاهد الجرافيك والموشن (After Effects)</h3>
+                        <p class="service-desc">
+                            تحويل الأفكار والبيانات لمشاهد جرافيك جذابة، خرائط توضيحية، انتقالات سينمائية، وعناصر بصرية مخصصة تمنح فيديوهاتك طابعًا احترافيًا.
+                        </p>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-icon" aria-hidden="true">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                            </svg>
+                        </div>
+                        <h3 class="service-title">مونتاج الفيديوهات المصورة لصناع المحتوى</h3>
+                        <p class="service-desc">
+                            قص احترافي، تصحيح ألوان سينمائي، نصوص ديناميكية، وبناء Hooks قوية لأول 30 ثانية تجذب المشاهد وتضاعف التفاعل على قناتك.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. ABOUT & SKILLS SECTION ==================== -->
+        <section id="about" class="section section-divider">
+            <div class="container">
+                <div class="section-head">
+                    <h2 class="section-title">نبذة عني والمهارات</h2>
+                    <div class="section-line"></div>
+                    <p class="section-sub">شغف بالتفاصيل البصرية وصناعة محتوى يحقق نتائج حقيقية</p>
+                </div>
+
+                <div class="about-card">
+                    <div class="avatar-col">
+                        <div class="avatar-frame">
+                            <div class="avatar-inner">
+                                <img id="profile-img" src="me.jpg" alt="حسن البلحي" class="avatar-img" />
+                                <div id="profile-monogram" class="avatar-monogram">
+                                    <span class="monogram-letters">ح ب</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="exp-badge">خبرة سنتين في المونتاج والجرافيك</div>
+                    </div>
+
+                    <div class="about-content">
+                        <h3>أنا <span>حسن البلحي</span> — مونتير فيديو ومصمم مشاهد جرافيك</h3>
+                        <p class="about-bio">
+                            مونتير فيديو متخصص بخبرة سنتين في مونتاج الفيديوهات الطويلة والوثائقية، الفيديوهات المصورة لصناع المحتوى، وبناء مشاهد الجرافيك البصرية. أركز على الجمع بين السرد البصري المشوّق، الإيقاع السريع، والهندسة الصوتية الدقيقة لتحويل كل فيديو إلى عمل احترافي يرفع متوسط مدة المشاهدة ويحافظ على ولاء الجمهور.
+                        </p>
+
+                        <div class="skills-grid">
+                            <div class="skill-box">
+                                <div class="skill-badge pr">Pr</div>
+                                <span class="skill-name">Adobe Premiere Pro</span>
+                            </div>
+                            <div class="skill-box">
+                                <div class="skill-badge ae">Ae</div>
+                                <span class="skill-name">Adobe After Effects</span>
+                            </div>
+                            <div class="skill-box">
+                                <div class="skill-badge">🎬</div>
+                                <span class="skill-name">السرد البصري (Visual Storytelling)</span>
+                            </div>
+                            <div class="skill-box">
+                                <div class="skill-badge">✨</div>
+                                <span class="skill-name">موشن جرافيك (Motion Graphics)</span>
+                            </div>
+                            <div class="skill-box">
+                                <div class="skill-badge">📈</div>
+                                <span class="skill-name">تحسين الاحتفاظ بالمشاهد (Retention Editing)</span>
+                            </div>
+                            <div class="skill-box">
+                                <div class="skill-badge">🎧</div>
+                                <span class="skill-name">الهندسة الصوتية والمؤثرات</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. CONTACT SECTION ==================== -->
+        <section id="contact" class="section section-divider">
+            <div class="container">
+                <div class="contact-card">
+                    <h2>جاهز نشتغل على فيديوك القادم؟</h2>
+                    <p>
+                        تواصل معي مباشرة عبر واتساب أو البريد الإلكتروني لمناقشة تفاصيل مشروعك أو قناتك، وسأرد عليك في أسرع وقت.
+                    </p>
+
+                    <div class="contact-actions">
+                        <a id="contact-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                            تواصل عبر واتساب الآن
+                        </a>
+                        <a id="contact-email-btn" href="#" class="btn-secondary">
+                            إرسال بريد إلكتروني
+                        </a>
+                    </div>
+
+                    <div class="copy-grid">
+                        <div class="copy-box">
+                            <div class="copy-info">
+                                <span class="copy-label">رقم الهاتف / واتساب</span>
+                                <span id="display-phone" class="copy-val">01002842515</span>
+                            </div>
+                            <button type="button" class="copy-btn" data-copy-target="phone">
+                                نسخ الرقم
+                            </button>
+                        </div>
+
+                        <div class="copy-box">
+                            <div class="copy-info">
+                                <span class="copy-label">البريد الإلكتروني</span>
+                                <span id="display-email" class="copy-val">hassanelbalahy9@gmail.com</span>
+                            </div>
+                            <button type="button" class="copy-btn" data-copy-target="email">
+                                نسخ الإيميل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <p>© 2026 حسن البلحي — جميع الحقوق محفوظة</p>
+            <div class="footer-links">
+                <a href="#portfolio">أعمالي</a>
+                <a href="#services">خدماتي</a>
+                <a href="#about">نبذة عني</a>
+                <a href="#contact">تواصل معي</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== FLOATING WHATSAPP ==================== -->
+    <a id="floating-wa" href="#" target="_blank" rel="noopener noreferrer" class="floating-wa" aria-label="تواصل عبر واتساب">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12.031 2C6.502 2 2 6.502 2 12.031c0 1.766.462 3.49 1.339 5.01L2 22l5.093-1.336a9.985 9.985 0 004.938 1.304h.004c5.528 0 10.03-4.502 10.03-10.031C22.065 6.502 17.56 2 12.031 2zm5.844 14.234c-.247.694-1.44 1.326-2.002 1.409-.513.076-1.181.109-1.908-.122-.441-.14-1.01-.328-1.741-.643-3.063-1.323-5.064-4.415-5.217-4.619-.153-.204-1.246-1.658-1.246-3.163 0-1.505.788-2.244 1.068-2.55.28-.306.611-.383.815-.383.204 0 .408.002.586.011.188.009.44-.071.688.526.255.612.866 2.117.943 2.27.076.153.127.331.025.535-.102.204-.153.331-.306.51-.153.178-.321.398-.459.535-.153.153-.312.319-.134.625.178.306.792 1.307 1.701 2.117 1.169 1.042 2.154 1.365 2.46 1.518.306.153.484.127.663-.076.178-.204.765-.892.969-1.198.204-.306.408-.255.688-.153.28.102 1.784.841 2.09.994.306.153.51.229.586.357.076.128.076.74-.171 1.434z"/>
+        </svg>
+    </a>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="toast" role="status" aria-live="polite">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        <span id="toast-text">تم النسخ بنجاح!</span>
+    </div>
+
+    <!-- ==================== PORTFOLIO CONFIG & SCRIPT ==================== -->
+    <script>
+        /**
+         * =====================================================================
+         * إعدادات البورتفوليو (PORTFOLIO_CONFIG)
+         * لتعديل بياناتك أو إضافة أي فيديو جديد في المستقبل، عدّل هنا فقط
+         * =====================================================================
+         */
+        const PORTFOLIO_CONFIG = {
+            name: "حسن البلحي",
+            whatsapp: "201002842515",
+            whatsappDisplay: "01002842515",
+            whatsappMessage: "السلام عليكم أستاذ حسن، اطّلعت على البورتفوليو الخاص بك وأرغب في الاستفسار عن مونتاج مشروع جديد.",
+            email: "hassanelbalahy9@gmail.com",
+            photo: "me.jpg",
+
+            // قائمة الأعمال — التصنيفات المتاحة: "graphics" | "filmed" | "longform"
+            projects: [
+                {
+                    youtubeId: "uM5vt6wI7gQ",
+                    category: "longform",
+                    categoryLabel: "وثائقي طويل",
+                    title: "رادار ناسا كشف ما تحت الرمال.. هل هذه إرم ذات العماد؟",
+                    channel: "تاريخ بوك",
+                    views: "+309 ألف مشاهدة",
+                    duration: "27:57",
+                    description: "مونتاج وثائقي طويل بأسلوب سرد بصري مشوّق ودمج لقطات أرشيفية ومؤثرات تحافظ على تفاعل المشاهد."
+                },
+                {
+                    youtubeId: "Y1Je60ERmNc",
+                    category: "graphics",
+                    categoryLabel: "مشاهد جرافيك",
+                    title: "مشهد جرافيك وموشن — نموذج 01",
+                    channel: "موشن جرافيك",
+                    views: "عمل مميز",
+                    duration: "جرافيك",
+                    description: "تصميم وتحريك مشاهد جرافيك احترافية بانتقالات سلسة لرفع القيمة البصرية وتبسيط الفكرة للمشاهد."
+                },
+                {
+                    youtubeId: "9cp-WTR_90M",
+                    category: "filmed",
+                    categoryLabel: "فيديو مصور",
+                    title: "مونتاج فيديو مصور — صناع المحتوى",
+                    channel: "فيديو مصور",
+                    views: "عمل مميز",
+                    duration: "مصور",
+                    description: "مونتاج احترافي لفيديو مصور مع ضبط الإيقاع، نصوص حركية جذابة، وتصحيح ألوان سينمائي."
+                },
+                {
+                    youtubeId: "EJxtm3QeL_U",
+                    category: "longform",
+                    categoryLabel: "وثائقي طويل",
+                    title: "كيف باع شاب مفلس بئر نفط فارغ لرئيس دولة بـ 1.8 مليار دولار؟",
+                    channel: "هشام بدير",
+                    views: "+162 ألف مشاهدة",
+                    duration: "28:49",
+                    description: "سرد قصصي استقصائي طويل بإيقاع سريع ومشاهد بصرية مركّبة تشد الانتباه طوال الحلقة."
+                },
+                {
+                    youtubeId: "INylO5m4OkA",
+                    category: "graphics",
+                    categoryLabel: "مشاهد جرافيك",
+                    title: "مشهد جرافيك وموشن — نموذج 02",
+                    channel: "موشن جرافيك",
+                    views: "عمل مميز",
+                    duration: "جرافيك",
+                    description: "مشهد موشن جرافيك ديناميكي مبني على After Effects بتناسق بصري وحركة ناعمة."
+                },
+                {
+                    youtubeId: "wQpkldfXWK8",
+                    category: "longform",
+                    categoryLabel: "وثائقي طويل",
+                    title: "لقد استحضرنا الشيطان.. الذكاء الاصطناعي سيقتلنا؟",
+                    channel: "عالم موازي",
+                    views: "+111 ألف مشاهدة",
+                    duration: "12:59",
+                    description: "مونتاج حلقة تقنية وثائقية بطابع درامي حديث يجمع بين التوتر البصري وسلاسة المعلومات."
+                },
+                {
+                    youtubeId: "-NFuTwzVOnE",
+                    category: "graphics",
+                    categoryLabel: "مشاهد جرافيك",
+                    title: "مشهد جرافيك وموشن — نموذج 03",
+                    channel: "موشن جرافيك",
+                    views: "عمل مميز",
+                    duration: "جرافيك",
+                    description: "بناء لقطات جرافيك إبداعية تدعم السرد وتمنح المحتوى هوية بصرية احترافية."
+                },
+                {
+                    youtubeId: "AIxJddMnsos",
+                    category: "longform",
+                    categoryLabel: "وثائقي طويل",
+                    title: "سرق 3000 قطعة أثرية من مصر بحيلة عبقرية! أذكى مهرب في التاريخ",
+                    channel: "ملفات شائكة",
+                    views: "+95 ألف مشاهدة",
+                    duration: "21:49",
+                    description: "حلقة وثائقية استقصائية بمونتاج متماسك يمزج بين الغموض والتشويق البصري."
+                },
+                {
+                    youtubeId: "Js9VkRvUA_8",
+                    category: "graphics",
+                    categoryLabel: "مشاهد جرافيك",
+                    title: "مشهد جرافيك وموشن — نموذج 04",
+                    channel: "موشن جرافيك",
+                    views: "عمل مميز",
+                    duration: "جرافيك",
+                    description: "تحريك عناصر ومؤثرات بصرية متقدمة مصممة خصيصًا لرفع جودة الفيديوهات على يوتيوب."
+                },
+                {
+                    youtubeId: "3S9Hw_epavw",
+                    category: "longform",
+                    categoryLabel: "وثائقي طويل",
+                    title: "تاريخ اليمن | التبع اليمني الذي غرق في وادي الرمل؟!",
+                    channel: "أسرار خفية - مصعب",
+                    views: "+15 ألف مشاهدة",
+                    duration: "37:16",
+                    description: "مونتاج وثائقي تاريخي طويل مع خرائط ولقطات معبّرة تحافظ على انغماس المشاهد."
+                }
+            ]
+        };
+
+        // ==================== INITIALIZATION ====================
+        const boot = () => {
+            try {
+                initContactLinks();
+                initSmartAvatar();
+                renderPortfolio();
+                updateFilterCounts();
+                initFilters();
+                initCopyButtons();
+                initMobileMenu();
+                initActiveNav();
+            } catch (err) {
+                console.error('Initialization error:', err);
+            }
+        };
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', boot);
+        } else {
+            boot();
+        }
+
+        // 1. Setup WhatsApp & Email Links
+        function initContactLinks() {
+            const waUrl = `https://wa.me/${PORTFOLIO_CONFIG.whatsapp}?text=${encodeURIComponent(PORTFOLIO_CONFIG.whatsappMessage)}`;
+            ['nav-whatsapp', 'mobile-whatsapp', 'hero-whatsapp', 'contact-whatsapp-btn', 'floating-wa'].forEach((id) => {
+                const el = document.getElementById(id);
+                if (el) el.href = waUrl;
+            });
+
+            const emailBtn = document.getElementById('contact-email-btn');
+            if (emailBtn) emailBtn.href = `mailto:${PORTFOLIO_CONFIG.email}`;
+
+            const phoneEl = document.getElementById('display-phone');
+            if (phoneEl) phoneEl.textContent = PORTFOLIO_CONFIG.whatsappDisplay;
+
+            const emailEl = document.getElementById('display-email');
+            if (emailEl) emailEl.textContent = PORTFOLIO_CONFIG.email;
+        }
+
+        // 2. Smart Avatar Fallback (me.jpg -> Glowing "ح ب" Monogram)
+        function initSmartAvatar() {
+            const img = document.getElementById('profile-img');
+            const monogram = document.getElementById('profile-monogram');
+            if (!img || !monogram) return;
+
+            const showMonogram = () => {
+                img.style.display = 'none';
+                monogram.classList.add('show');
+            };
+
+            img.addEventListener('error', showMonogram);
+            img.src = PORTFOLIO_CONFIG.photo;
+            if (img.complete && img.naturalWidth === 0) {
+                showMonogram();
+            }
+        }
+
+        // 3. Smart YouTube Thumbnail Fallback (checks 120px grey placeholder)
+        window.handleThumbFallback = function (img, youtubeId) {
+            if (!img || img.dataset.fallbackApplied === 'true') return;
+            if (img.naturalWidth <= 120) {
+                img.dataset.fallbackApplied = 'true';
+                img.src = `https://img.youtube.com/vi/${youtubeId}/hqdefault.jpg`;
+            }
+        };
+
+        // 4. Render Video Cards
+        function renderPortfolio() {
+            const grid = document.getElementById('portfolio-grid');
+            if (!grid) return;
+
+            grid.innerHTML = PORTFOLIO_CONFIG.projects
+                .map((item) => {
+                    const maxRes = `https://img.youtube.com/vi/${item.youtubeId}/maxresdefault.jpg`;
+                    const hqRes = `https://img.youtube.com/vi/${item.youtubeId}/hqdefault.jpg`;
+                    return `
+                        <a class="video-card" data-category="${item.category}" href="https://www.youtube.com/watch?v=${item.youtubeId}" target="_blank" rel="noopener noreferrer" aria-label="شاهد على يوتيوب: ${item.title}">
+                            <div class="thumb-wrap">
+                                <img
+                                    src="${maxRes}"
+                                    alt="${item.title}"
+                                    class="thumb-img"
+                                    loading="lazy"
+                                    onload="handleThumbFallback(this, '${item.youtubeId}')"
+                                    onerror="if(!this.dataset.hq){this.dataset.hq='1';this.dataset.fallbackApplied='true';this.src='${hqRes}';}else{this.style.display='none';}"
+                                />
+                                <div class="thumb-overlay"></div>
+                                <span class="badge-cat cat-${item.category}">${item.categoryLabel}</span>
+                                <span class="badge-views">${item.views}</span>
+                                <span class="badge-duration">${item.duration}</span>
+                                <div class="play-circle" aria-hidden="true">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M8 5v14l11-7z" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <span class="channel-label">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                                    </svg>
+                                    ${item.channel}
+                                </span>
+                                <h3 class="card-title">${item.title}</h3>
+                                <p class="card-desc">${item.description}</p>
+                                <span class="card-watch-btn">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M8 5v14l11-7z" />
+                                    </svg>
+                                    شاهد على يوتيوب
+                                </span>
+                            </div>
+                        </a>
+                    `;
+                })
+                .join('');
+        }
+
+        // 5. Dynamic Filter Counts
+        function updateFilterCounts() {
+            const counts = {
+                all: PORTFOLIO_CONFIG.projects.length,
+                graphics: PORTFOLIO_CONFIG.projects.filter((p) => p.category === 'graphics').length,
+                filmed: PORTFOLIO_CONFIG.projects.filter((p) => p.category === 'filmed').length,
+                longform: PORTFOLIO_CONFIG.projects.filter((p) => p.category === 'longform').length
+            };
+            Object.keys(counts).forEach((key) => {
+                const el = document.querySelector(`[data-count="${key}"]`);
+                if (el) el.textContent = counts[key];
+            });
+        }
+
+        // 6. Interactive Filter Tabs
+        function initFilters() {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const filter = btn.getAttribute('data-filter');
+                    buttons.forEach((b) => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    document.querySelectorAll('.video-card').forEach((card) => {
+                        const cat = card.getAttribute('data-category');
+                        card.classList.toggle('hidden', filter !== 'all' && cat !== filter);
+                    });
+                });
+            });
+        }
+
+        // 8. Copy to Clipboard + Toast
+        function initCopyButtons() {
+            const toast = document.getElementById('toast');
+            const toastText = document.getElementById('toast-text');
+            let timer = null;
+
+            function showToast(msg) {
+                if (!toast || !toastText) return;
+                toastText.textContent = msg;
+                toast.classList.add('show');
+                clearTimeout(timer);
+                timer = setTimeout(() => toast.classList.remove('show'), 2500);
+            }
+
+            function copyText(text, successMsg) {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => legacyCopy(text, successMsg));
+                    return;
+                }
+                legacyCopy(text, successMsg);
+            }
+
+            function legacyCopy(text, successMsg) {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                try {
+                    document.execCommand('copy');
+                    showToast(successMsg);
+                } catch (err) {
+                    showToast('تعذّر النسخ تلقائيًا');
+                } finally {
+                    document.body.removeChild(ta);
+                }
+            }
+
+            document.querySelectorAll('.copy-btn').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const target = btn.getAttribute('data-copy-target');
+                    if (target === 'phone') {
+                        copyText(PORTFOLIO_CONFIG.whatsappDisplay, 'تم نسخ رقم الواتساب بنجاح!');
+                    } else {
+                        copyText(PORTFOLIO_CONFIG.email, 'تم نسخ البريد الإلكتروني بنجاح!');
+                    }
+                });
+            });
+        }
+
+        // 9. Mobile Menu
+        function initMobileMenu() {
+            const btn = document.getElementById('hamburger-btn');
+            const drawer = document.getElementById('mobile-drawer');
+            if (!btn || !drawer) return;
+
+            btn.addEventListener('click', () => {
+                const isOpen = drawer.classList.toggle('open');
+                btn.setAttribute('aria-expanded', String(isOpen));
+            });
+
+            drawer.querySelectorAll('a').forEach((link) => {
+                link.addEventListener('click', () => {
+                    drawer.classList.remove('open');
+                    btn.setAttribute('aria-expanded', 'false');
+                });
+            });
+        }
+
+        // 10. Active Navigation Highlight on Scroll
+        function initActiveNav() {
+            const sections = document.querySelectorAll('section[id]');
+            const links = document.querySelectorAll('.nav-link');
+
+            window.addEventListener('scroll', () => {
+                let current = 'portfolio';
+                const pos = window.scrollY + 130;
+                sections.forEach((sec) => {
+                    if (pos >= sec.offsetTop) current = sec.getAttribute('id');
+                });
+                links.forEach((link) => {
+                    link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
+                });
+            }, { passive: true });
+        }
+    </script>
+</div>
+</body></html>
